@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Liquid Glass Roblox remote architecture planner generating validated server/client Luau modules.">
+<title>Roblox Remote Blueprint — archiveAntt</title><link rel="stylesheet" href="styles.css"><style>:root{--accent:#ff8b72;--accent-2:#72d7ff;--accent-3:#a78bfa}</style>
+</head>
+<body><span class="orb orb-a"></span><span class="orb orb-b"></span><main class="app-shell">
+<header class="topbar"><a class="brand" href="https://archiveant.org" target="_blank" rel="noreferrer"><span class="brand-mark">A/</span><span>archiveAntt<small>public tools</small></span></a><a class="glass-button" href="https://github.com/fugitivebreach/roblox-remote-blueprint" target="_blank" rel="noreferrer">Source</a></header>
+<section class="hero"><div><p class="eyebrow">Liquid Glass utility 06</p><h1>Remote blueprint.</h1><p class="hero-copy">Design a Roblox RemoteEvent or RemoteFunction contract before exploiters abuse it. Generate a clear file layout, strict payload validation, rate limiting, server module, and client usage module.</p></div><div class="hero-badge glass"><strong>luau</strong><span>secure remotes</span></div></section>
+<div class="grid">
+<section class="glass-card span-6"><div class="card-title"><div><h2>Remote contract</h2><p>Names, direction, type, and abuse controls.</p></div><span class="step-pill">input</span></div><div class="field-grid">
+<div class="field"><label for="systemName">System name</label><input class="glass-input" id="systemName" value="MatchmakingService"></div>
+<div class="field"><label for="remoteName">Remote name</label><input class="glass-input" id="remoteName" value="RequestMatch"></div>
+<div class="field"><label for="remoteType">Remote type</label><select class="glass-input" id="remoteType"><option>RemoteEvent</option><option>RemoteFunction</option></select></div>
+<div class="field"><label for="direction">Direction</label><select class="glass-input" id="direction"><option>Client to server</option><option>Server to client</option><option>Bidirectional</option></select></div>
+<div class="field"><label for="rateLimit">Rate limit per player</label><input class="glass-input" id="rateLimit" type="number" min="1" max="120" value="6"></div>
+<div class="field"><label for="strictness">Validation mode</label><select class="glass-input" id="strictness"><option>Strict</option><option>Lenient</option></select></div>
+<div class="field full"><label for="payloadInput">Payload fields — name:type</label><textarea class="glass-input glass-textarea" id="payloadInput" rows="6">mode:string
+mapName:string
+partySize:number
+ranked:boolean</textarea></div>
+</div></section>
+<section class="glass-card span-6"><div class="card-title"><div><h2>Architecture</h2><p>Recommended placement and security notes.</p></div><span class="step-pill">tree</span></div><pre class="output" id="fileTree"></pre><div class="notice success">Server authority stays on the server: validate types, ranges, state, rate limits, and whether the player is allowed to perform the action.</div><div class="notice" style="margin-top:12px">The generated client module is an interface example, not a trust boundary.</div></section>
+<section class="glass-card span-6"><div class="card-title"><div><h2>Server module</h2><p>ReplicatedStorage remote creation plus server validation.</p></div><span class="step-pill">server</span></div><pre class="output" id="serverModule"></pre><div class="button-row"><button class="glass-button primary" data-copy="serverModule">Copy server</button><button class="glass-button" data-download="serverModule" data-filename="RemoteServer.lua">Download</button></div></section>
+<section class="glass-card span-6"><div class="card-title"><div><h2>Client module</h2><p>Clean client interface for firing or invoking the remote.</p></div><span class="step-pill">client</span></div><pre class="output" id="clientModule"></pre><div class="button-row"><button class="glass-button primary" data-copy="clientModule">Copy client</button><button class="glass-button" data-download="clientModule" data-filename="RemoteClient.lua">Download</button></div></section>
+</div><footer class="footer"><span>Built by archiveAntt. Static browser-side generation for Roblox system builders.</span><span><a href="https://archiveant.org">portfolio</a> · <a href="https://github.com/fugitivebreach">github</a></span></footer></main><div class="toast glass" id="toast">Copied.</div><script src="app.js"></script></body></html>
